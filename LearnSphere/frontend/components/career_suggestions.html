@@ -1,0 +1,130 @@
+<!-- Career Suggestions Component Template -->
+<div class="career-container-full">
+    <h3>Recommended Career Paths</h3>
+    <div class="career-grid">
+        <!-- AI Engineer -->
+        <div class="career-card" data-role="ai-engineer">
+            <div class="card-header">
+                <div class="icon">🤖</div>
+                <h4>AI Engineer</h4>
+                <div class="match-score">95% Match</div>
+            </div>
+            <div class="card-body">
+                <p>Build and deploy AI models into production.</p>
+                <div class="skills-list">
+                    <span>Python</span>
+                    <span>TensorFlow</span>
+                    <span>Docker</span>
+                </div>
+                <button class="action-btn">View Roadmap</button>
+            </div>
+        </div>
+
+        <!-- Data Scientist -->
+        <div class="career-card" data-role="data-scientist">
+            <div class="card-header">
+                <div class="icon">📊</div>
+                <h4>Data Scientist</h4>
+                <div class="match-score">88% Match</div>
+            </div>
+            <div class="card-body">
+                <p>Analyze data to extract insights and build predictive models.</p>
+                <div class="skills-list">
+                    <span>Pandas</span>
+                    <span>SQL</span>
+                    <span>Statistics</span>
+                </div>
+                <button class="action-btn">View Roadmap</button>
+            </div>
+        </div>
+
+        <!-- NLP Engineer -->
+        <div class="career-card" data-role="nlp-engineer">
+            <div class="card-header">
+                <div class="icon">🗣️</div>
+                <h4>NLP Specialist</h4>
+                <div class="match-score">82% Match</div>
+            </div>
+            <div class="card-body">
+                <p>Work on language models, chatbots, and text analysis.</p>
+                <div class="skills-list">
+                    <span>Transformers</span>
+                    <span>BERT</span>
+                    <span>Linguistics</span>
+                </div>
+                <button class="action-btn">View Roadmap</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .career-container-full {
+        padding: 2rem;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 1rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .career-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .career-card {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 0.8rem;
+        padding: 1.5rem;
+        transition: transform 0.3s;
+    }
+
+    .career-card:hover {
+        transform: translateY(-5px);
+        border-color: #6c5ce7;
+    }
+
+    .card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .icon {
+        font-size: 2rem;
+    }
+
+    .match-score {
+        margin-left: auto;
+        font-size: 0.8rem;
+        color: #00cec9;
+        font-weight: bold;
+    }
+
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+    }
+
+    .skills-list span {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 0.2rem 0.6rem;
+        border-radius: 1rem;
+        font-size: 0.8rem;
+    }
+
+    .action-btn {
+        width: 100%;
+        padding: 0.6rem;
+        background: var(--accent-primary, #6c5ce7);
+        border: none;
+        color: white;
+        border-radius: 0.5rem;
+        cursor: pointer;
+    }
+</style>

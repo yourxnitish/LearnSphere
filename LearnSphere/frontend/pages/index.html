@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnSphere | AI-Powered ML Learning</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="background-glob"></div>
+    <div class="background-grid"></div>
+
+    <nav class="glass-nav">
+        <div class="logo">LearnSphere 🧠</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#learn">Learn</a></li>
+            <li><a href="learn_setup.html">Subject Master 🆕</a></li>
+            <li><a href="dashboard.html">Dashboard 📊</a></li>
+            <li><a href="#visualize">Visualize 3D</a></li>
+            <li><a href="playground.html">Playground</a></li>
+            <li><a href="#career">Career</a></li>
+        </ul>
+        <button class="cta-btn small">Get Started</button>
+    </nav>
+
+    <header id="hero" class="hero-section">
+        <div class="hero-content">
+            <h1 class="gradient-text">Learn ML the way your<br>brain understands it.</h1>
+            <p class="subtitle">Interactive 3D models, AI-powered explanations, and real-time code execution.</p>
+            <div class="cta-group">
+                <a href="#learn" class="cta-btn primary">Start Learning</a>
+                <a href="playground.html" class="cta-btn secondary">Open Playground</a>
+            </div>
+        </div>
+        <div class="hero-visual" id="hero-3d-container">
+            <!-- 3D Abstract Element will be injected here by JS -->
+        </div>
+    </header>
+
+    <section id="learn" class="feature-section">
+        <h2>Why LearnSphere?</h2>
+        <div class="cards-container">
+            <div class="glass-card">
+                <h3>📚 AI-Powered Learning</h3>
+                <p>Concepts explained by Generative AI, adapted to your skill level.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🧊 Interactive 3D</h3>
+                <p>Don't just read. See how Neural Networks and Decision Trees work in 3D.</p>
+            </div>
+            <div class="glass-card">
+                <h3>💻 Real-time Playground</h3>
+                <p>Write Python ML code and visualize the results instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="visualize" class="preview-section">
+        <div class="split-layout">
+            <div class="text-content">
+                <h2>Visualize Complex Concepts</h2>
+                <p>Spin, zoom, and interact with 3D representations of ML algorithms.</p>
+                <a href="../3d/neural_network.html" class="cta-btn outline">Explore Models</a>
+            </div>
+            <div class="visual-placeholder">
+                <div class="mock-3d-view">3D Model Preview</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="career" class="career-preview-section">
+        <h2>Your Future in AI</h2>
+        <p>We analyze your learning progress to suggest the best career paths.</p>
+        <div id="career-teaser" class="career-cards">
+            <!-- Dynamic career pills will appear here -->
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 LearnSphere. Build the future.</p>
+    </footer>
+
+    <script src="../js/landing.js"></script>
+    <script src="../3d/hero_scene.js"></script>
+    <script src="../components/career_suggestions.js"></script>
+    <script src="../js/progress.js"></script>
+</body>
+
+</html>

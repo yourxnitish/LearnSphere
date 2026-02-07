@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | LearnSphere</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+
+<body>
+    <nav class="glass-nav">
+        <div class="logo">LearnSphere 🧠</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="playground.html">Playground 💻</a></li>
+            <li><a href="learn_setup.html" class="cta-btn x-small">Continue Learning</a></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar: Profile & Stats -->
+        <div class="profile-card">
+            <div class="avatar-container" id="avatar-container">
+                <!-- 3D Avatar will be rendered here -->
+            </div>
+            <h2 class="user-name">Welcome Back!</h2>
+            <p class="user-level">Level 5 Scholar</p>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-xp">0</div>
+                    <div class="stat-label">Total XP</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value" id="stat-topics">0</div>
+                    <div class="stat-label">Topics</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 30px; text-align: left;">
+                <h4 style="color:#aaa; border-bottom:1px solid #333; padding-bottom:10px;">Rank Badges</h4>
+                <!-- Dynamic Badges -->
+                <div class="achievements-grid" style="display:flex; gap:10px; margin-top:15px; flex-wrap:wrap;">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content: Charts & Analytics -->
+        <div class="dashboard-content">
+            <!-- Learning Progress Chart -->
+            <div class="chart-section">
+                <div class="section-header">
+                    <h3>Course Progress</h3>
+                    <span id="goal-text" style="font-size:0.9rem; color:#aaa;">Goal: -- Topics</span>
+                </div>
+            </div>
+            <div class="chart-wrapper">
+                <canvas id="learning-chart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity / Completed Topics -->
+    <div class="chart-section recent-activity">
+        <h3>Completed Topics</h3>
+        <div id="completed-topics-list">
+            <p style="color:#666; font-style:italic;">No topics completed yet. Go to Learn Space!</p>
+        </div>
+    </div>
+
+    <!-- 3D Model Showcase (For "Best UI" feel) -->
+    <div class="chart-section">
+        <h3>🏆 Unlocked Relic</h3>
+        <p style="color:#aaa; font-size:0.9rem; margin-bottom:10px;">A rare artifact symbolizing your commitment.</p>
+        <div class="model-showcase" id="model-showcase">
+            <!-- Interactive 3D Model -->
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <script src="../3d/avatar.js"></script>
+    <script src="../js/unlocked_models.js"></script>
+    <script src="../js/dashboard.js"></script>
+</body>
+
+</html>

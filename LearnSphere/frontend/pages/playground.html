@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Playground | LearnSphere</title>
+    <link rel="stylesheet" href="../css/playground.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="glass-nav">
+        <div class="logo">LearnSphere 🧠</div>
+
+        <!-- Language Selector in Nav -->
+        <div class="nav-controls">
+            <select id="language-select" class="lang-select-nav">
+                <option value="python">Python 🐍</option>
+                <option value="javascript">JavaScript 📜</option>
+                <option value="c">C 🇨</option>
+                <option value="cpp">C++ ➕</option>
+                <option value="java">Java ☕</option>
+            </select>
+            <div class="action-buttons">
+                <button type="button" class="action-btn btn-run" id="btn-run">
+                    <i class="fas fa-play"></i> Run
+                </button>
+                <button type="button" class="action-btn btn-optimize" id="btn-optimize">
+                    <i class="fas fa-magic"></i> AI Optimize
+                </button>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="playground.html" class="active">Playground 💻</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Playground Area -->
+    <div class="playground-container">
+
+        <!-- Editor Pane (Left) -->
+        <div class="editor-pane">
+            <textarea id="code-editor" spellcheck="false" placeholder="Write your code here..."></textarea>
+        </div>
+
+        <!-- Output Pane (Right) -->
+        <div class="output-pane">
+            <div class="output-header">
+                <span>Output Console</span>
+                <span style="font-size:0.8rem; opacity:0.6">Ready</span>
+            </div>
+            <div id="output-console" class="output-content">
+                // Output will appear here...
+            </div>
+
+            <div class="output-header" style="border-top:1px solid #333; margin-top:auto;">
+                <span>AI Suggestions</span>
+            </div>
+            <div id="ai-output" class="output-content" style="height: 30%; border-top:1px solid #333; color: #a29bfe;">
+                // AI Optimization results...
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="../3d/code_flow.js"></script>
+    <script src="../js/playground.js?v=6"></script>
+</body>
+
+</html>

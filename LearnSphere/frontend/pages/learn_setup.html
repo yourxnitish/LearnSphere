@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Space | LearnSphere</title>
+    <link rel="stylesheet" href="../css/landing.css">
+    <style>
+        /* Learn Space Specific Styles */
+        body {
+            overflow-y: auto;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 100px auto;
+            padding: 20px;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+            /* Hidden by default */
+        }
+
+        .step-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #a0a0b0;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #3e3e42;
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .topic-checkbox {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .topic-checkbox:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .topic-checkbox input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Content View */
+        .content-module {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #6c5ce7;
+        }
+
+        .code-block {
+            background: #0f0f0f;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            position: relative;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            background: #333;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: #555;
+        }
+
+        /* --- Learn Space v2: Split Layout --- */
+        .learn-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            /* More space */
+            height: 85vh;
+            /* Taller */
+            margin-top: 20px;
+        }
+
+        .left-panel {
+            overflow-y: auto;
+            padding-right: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .right-panel {
+            background: #1e1e24;
+            border-radius: 12px;
+            padding: 25px;
+            /* More padding */
+            overflow-y: hidden;
+            /* Prevent double scroll if possible */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .empty-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Improved Code Block */
+        .code-block-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .code-block {
+            background: #0f0f0f;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            position: relative;
+            font-family: 'Fira Code', monospace;
+            overflow: auto;
+            flex-grow: 1;
+            /* Fill space */
+            font-size: 0.95rem;
+            /* Larger text */
+            line-height: 1.5;
+        }
+
+        /* Nav Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: auto;
+            /* Push to bottom */
+            padding-top: 30px;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: transparent;
+            border-color: #444;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 30px;
+        }
+
+
+        .progress-bar-bg {
+            background: rgba(255, 255, 255, 0.1);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.8rem;
+            color: #a0a0b0;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Module Header */
+        .module-header {
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .module-badge {
+            background: #6c5ce7;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        /* Key Insights */
+        .key-insights {
+            background: rgba(108, 92, 231, 0.1);
+            border-left: 4px solid #6c5ce7;
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 4px;
+        }
+
+        .key-insights h4 {
+            color: #a29bfe;
+            margin: 0 0 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Quiz Styles */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .quiz-question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .quiz-option.selected {
+            border-color: #6c5ce7;
+            background: rgba(108, 92, 231, 0.2);
+        }
+
+        .quiz-option.correct {
+            background: rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+        }
+
+        .quiz-option.wrong {
+            background: rgba(231, 76, 60, 0.2);
+            border-color: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="glass-nav">
+        <div class="logo">LearnSphere 🧠</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="dashboard.html">Dashboard 📊</a></li>
+            <li><a href="playground.html">Playground</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Step 1: User Input -->
+        <div id="step-input" class="step-card active">
+            <h2>Start Learning Path</h2>
+            <p>Tell us about yourself to generate a personalized syllabus.</p>
+
+            <div class="form-group">
+                <label>Education Level</label>
+                <select id="education">
+                    <option value="High School">High School</option>
+                    <option value="Undergraduate" selected>Undergraduate</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="Professional">Professional</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Department / Field</label>
+                <input type="text" id="department" placeholder="e.g. Computer Science, Data Science">
+            </div>
+
+            <div class="form-group">
+                <label>Subject to Learn</label>
+                <input type="text" id="subject" placeholder="e.g. Machine Learning, Deep Learning">
+            </div>
+
+            <button class="cta-btn primary" onclick="generateSyllabus()">Generate Syllabus</button>
+        </div>
+
+        <!-- Step 2: Syllabus & Selection -->
+        <div id="step-selection" class="step-card">
+            <h2>Select Topics</h2>
+            <p>Check the topics you <strong>already know</strong>. We'll focus on the rest.</p>
+
+            <div id="syllabus-container">
+                <!-- Dynamic Topics Here -->
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:10px;">
+                <button class="cta-btn secondary" onclick="selectAllNew()">I'm new to this subject</button>
+                <button class="cta-btn primary" onclick="generateLearningPath()">Generate Learning Path</button>
+            </div>
+        </div>
+
+        <!-- Step 3: Learning Path (New Grid View) -->
+        <div id="step-path" class="step-card">
+            <h2>Your Learning Path</h2>
+            <p>Here are the topics you need to master. Click one to start.</p>
+            <div id="path-container" class="topics-grid">
+                <!-- Topic Cards will be injected here -->
+            </div>
+        </div>
+
+        <!-- Step 3: Learning View -->
+        <div id="step-learning" class="step-card" style="max-width: 100%;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h2 id="current-topic-title">Learning...</h2>
+                <button class="cta-btn outline small" onclick="backToSyllabus()">Back to Syllabus</button>
+            </div>
+            <div id="content-area">
+                <div class="loading-spinner">Generating content with AI...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="../3d/learning_path_3d.js"></script>
+    <script src="../js/learn.js"></script>
+</body>
+
+</html>
